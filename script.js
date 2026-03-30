@@ -117,3 +117,148 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     link.classList.add('active');
   }
 });
+
+// ── WHATSAPP CART LOGIC ──
+
+let cart = JSON.parse(localStorage.getItem('coopCart')) || [];
+
+const cartBadge = document.getElementById('cart-badge');
+const cartOverlay = document.getElementById('cart-overlay');
+const cartSidebar = document.getElementById('cart-sidebar');
+const floatingCart = document.getElementById('floating-cart');
+const closeCartBtn = document.getElementById('close-cart');
+const cartItemsContainer = document.getElementById('cart-items-container');
+const cartTotalPrice = document.getElementById('cart-total-price');
+const checkoutBtn = document.getElementById('checkout-btn');
+const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+
+function saveCart() {
+  localStorage.setItem('coopCart', JSON.stringify(cart));
+}
+
+function updateCartUI() {
+  if (!cartSidebar) return; // Cart completely absent from this page
+  
+  cartItemsContainer.innerHTML = '';
+  let totalItems = 0;
+  let totalPrice = 0;
+
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<div class="empty-cart-msg">Your cart is empty.</div>';
+    cartBadge.textContent = '0';
+    cartTotalPrice.textContent = '$0.00';
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    totalItems += item.qty;
+    totalPrice += item.price * item.qty;
+
+    const cartItemEl = document.createElement('div');
+    cartItemEl.className = 'cart-item';
+    cartItemEl.innerHTML = `
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>$${(item.price * item.qty).toFixed(2)}</p>
+      </div>
+      <div class="cart-qty-controls">
+        <button class="qty-btn minus-btn" data-index="${index}">−</button>
+        <span class="qty-display">${item.qty}</span>
+        <button class="qty-btn plus-btn" data-index="${index}">+</button>
+      </div>
+    `;
+    cartItemsContainer.appendChild(cartItemEl);
+  });
+
+  cartBadge.textContent = totalItems;
+  cartTotalPrice.textContent = '$' + totalPrice.toFixed(2);
+  
+  // Attach events to dynamic buttons
+  document.querySelectorAll('.minus-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const idx = e.target.getAttribute('data-index');
+      if (cart[idx].qty > 1) {
+        cart[idx].qty--;
+      } else {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      updateCartUI();
+    });
+  });
+
+  document.querySelectorAll('.plus-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const idx = e.target.getAttribute('data-index');
+      cart[idx].qty++;
+      saveCart();
+      updateCartUI();
+    });
+  });
+}
+
+function toggleCart() {
+  if (!cartSidebar) return;
+  const isOpen = cartSidebar.classList.contains('open');
+  if (isOpen) {
+    cartSidebar.classList.remove('open');
+    cartOverlay.classList.remove('active');
+  } else {
+    cartSidebar.classList.add('open');
+    cartOverlay.classList.add('active');
+  }
+}
+
+if (floatingCart) {
+  floatingCart.addEventListener('click', toggleCart);
+  closeCartBtn.addEventListener('click', toggleCart);
+  cartOverlay.addEventListener('click', toggleCart);
+}
+
+addToCartBtns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const name = btn.getAttribute('data-name');
+    const price = parseFloat(btn.getAttribute('data-price'));
+    
+    // Special handling for feast box
+    const realPrice = isNaN(price) ? 49.99 : price;
+    
+    const existingItem = cart.find(i => i.name === name);
+    if (existingItem) {
+      existingItem.qty += 1;
+    } else {
+      cart.push({ name, price: realPrice, qty: 1 });
+    }
+    
+    saveCart();
+    updateCartUI();
+    
+    // Auto-open cart on add to cart, if not already open
+    if (cartSidebar && !cartSidebar.classList.contains('open')) {
+      toggleCart();
+    }
+  });
+});
+
+if (checkoutBtn) {
+  checkoutBtn.addEventListener('click', () => {
+    if (cart.length === 0) return;
+    
+    let message = "Hi The Coop, I'd like to place an order:\n\n";
+    let total = 0;
+    
+    cart.forEach(item => {
+      message += `${item.qty}x ${item.name} ($${(item.price * item.qty).toFixed(2)})\n`;
+      total += (item.price * item.qty);
+    });
+    
+    message += `\nTotal Amount: $${total.toFixed(2)}\n\nThank you!`;
+    
+    const whatsappUrl = `https://wa.me/923264477064?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  });
+}
+
+// Init cart UI on load
+document.addEventListener('DOMContentLoaded', updateCartUI);

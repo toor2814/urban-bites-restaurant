@@ -73,7 +73,7 @@
             <p>Marinated 24hrs, double-fried to golden perfection</p>
             <div class="hero-food-footer">
               <span class="price-tag">$14.99</span>
-              <a href="menu.html" class="btn btn-primary btn-sm">Order Now →</a>
+              <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Crispy Classic Chicken" data-price="14.99">Add to Cart →</button>
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@
             <p>Marinated 24 hours in our secret blend, double-fried to golden, irresistible perfection.</p>
             <div class="card-footer">
               <span class="price-tag">$14.99</span>
-              <a href="menu.html" class="btn btn-primary btn-sm">Order Now</a>
+              <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Crispy Classic Chicken" data-price="14.99">Add to Cart</button>
             </div>
           </div>
         </div>
@@ -143,7 +143,7 @@
             <p>Five plump tenders coated in our signature honey-orange glaze. Sweet heat at its finest.</p>
             <div class="card-footer">
               <span class="price-tag">$12.99</span>
-              <a href="menu.html" class="btn btn-primary btn-sm">Order Now</a>
+              <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Honey Glazed Tenders" data-price="12.99">Add to Cart</button>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@
             <p>Our take on the Nashville classic. Bold, fiery, and absolutely addictive. Not for the faint-hearted.</p>
             <div class="card-footer">
               <span class="price-tag">$15.99</span>
-              <a href="menu.html" class="btn btn-primary btn-sm">Order Now</a>
+              <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Spicy Nashville Hot" data-price="15.99">Add to Cart</button>
             </div>
           </div>
         </div>
@@ -282,7 +282,36 @@
     </div> <!-- yeh aik comment h test karany kay liye iss say me git kay versions ko test kar sakta hn  -->
   </footer>
 
+  <!-- WHATSAPP CART -->
+  <button id="floating-cart" class="floating-cart" aria-label="Open Cart">
+    🛒 <span id="cart-badge" class="cart-badge">0</span>
+  </button>
+
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button id="close-cart" class="close-cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items-container">
+      <div class="empty-cart-msg">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price" class="text-yellow">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="btn btn-primary btn-lg" style="width:100%; justify-content:center;">
+        Checkout on WhatsApp
+      </button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 
 </html>
+
+
+
+

@@ -69,7 +69,7 @@
                             Served with house pickles.</p>
                         <div class="card-footer">
                             <span class="price-tag">$14.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Crispy Classic Chicken" data-price="14.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                             finest.</p>
                         <div class="card-footer">
                             <span class="price-tag">$12.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Honey Glazed Tenders (×5)" data-price="12.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -99,7 +99,7 @@
                             bread with coleslaw.</p>
                         <div class="card-footer">
                             <span class="price-tag">$15.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Spicy Nashville Hot" data-price="15.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                             brioche bun.</p>
                         <div class="card-footer">
                             <span class="price-tag">$13.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="The Coop Burger" data-price="13.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -126,7 +126,7 @@
                             Rub seasoning.</p>
                         <div class="card-footer">
                             <span class="price-tag">$11.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Coop Wings (×8)" data-price="11.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                             can resist eating them all.</p>
                         <div class="card-footer">
                             <span class="price-tag">$9.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Chicken Bites Starter" data-price="9.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -153,7 +153,7 @@
                             Coop signature sauce.</p>
                         <div class="card-footer">
                             <span class="price-tag">$8.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Loaded Coop Fries" data-price="8.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -166,7 +166,7 @@
                             cool companion.</p>
                         <div class="card-footer">
                             <span class="price-tag">$5.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Smoky Coleslaw" data-price="5.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -179,7 +179,7 @@
                             summer classic, done right.</p>
                         <div class="card-footer">
                             <span class="price-tag">$4.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Grilled Corn on the Cob" data-price="4.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -193,7 +193,7 @@
                             lavender or ginger for +$1.</p>
                         <div class="card-footer">
                             <span class="price-tag">$4.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Fresh Squeezed Lemonade" data-price="4.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -206,7 +206,7 @@
                             ice.</p>
                         <div class="card-footer">
                             <span class="price-tag">$4.49</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Coop Signature Iced Tea" data-price="4.49">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -220,7 +220,7 @@
                             and vanilla cream.</p>
                         <div class="card-footer">
                             <span class="price-tag">$7.99</span>
-                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                            <button class="btn btn-primary btn-sm add-to-cart-btn" data-name="Warm Honey Cornbread Pudding" data-price="7.99">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -238,7 +238,7 @@
                 <p>Feeds 4 people. Crispy Classic Chicken (×4), Tenders (×6), Loaded Fries, Coleslaw, and 4 drinks. One
                     epic deal.</p>
                 <div class="cta-actions">
-                    <button class="btn btn-secondary btn-lg">Order Feast Box — $49.99</button>
+                    <button class="btn btn-secondary btn-lg add-to-cart-btn" data-name="Coop Feast Box" data-price="49.99">Order Feast Box — $49.99</button>
                     <a href="reservations.html" class="btn btn-outline btn-lg">Book a Table</a>
                 </div>
             </div>
@@ -296,6 +296,31 @@
             </div>
         </div>
     </footer>
+
+    <!-- WHATSAPP CART -->
+    <button id="floating-cart" class="floating-cart" aria-label="Open Cart">
+        🛒 <span id="cart-badge" class="cart-badge">0</span>
+    </button>
+
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button id="close-cart" class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price" class="text-yellow">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-lg" style="width:100%; justify-content:center;">
+                Checkout on WhatsApp
+            </button>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
