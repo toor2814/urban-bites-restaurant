@@ -117,3 +117,59 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     link.classList.add('active');
   }
 });
+
+// Interactive Rating Widget
+const stars = document.querySelectorAll('.rating-stars .star');
+const feedback = document.getElementById('rating-feedback');
+let currentRating = 0;
+
+if (stars.length > 0) {
+  stars.forEach(star => {
+    // Hover effects
+    star.addEventListener('mouseover', function() {
+      if (currentRating === 0) {
+        const value = this.getAttribute('data-value');
+        highlightStars(value, 'hovered');
+      }
+    });
+
+    star.addEventListener('mouseout', function() {
+      if (currentRating === 0) {
+        removeHighlight('hovered');
+      }
+    });
+
+    // Click to rate
+    star.addEventListener('click', function() {
+      currentRating = this.getAttribute('data-value');
+      removeHighlight('hovered');
+      highlightStars(currentRating, 'active');
+      
+      const messages = [
+        "We're sorry to hear that. We'll do better!", 
+        "Thanks for the feedback! We'll improve.", 
+        "Not bad, but we aim for perfection!", 
+        "Glad you liked it! See you again soon.", 
+        "Awesome! Thank you for the glowing review!"
+      ];
+      
+      feedback.style.opacity = 0;
+      setTimeout(() => {
+        feedback.textContent = messages[currentRating - 1];
+        feedback.style.opacity = 1;
+      }, 200);
+    });
+  });
+}
+
+function highlightStars(value, className) {
+  stars.forEach(star => {
+    if (star.getAttribute('data-value') <= value) {
+      star.classList.add(className);
+    }
+  });
+}
+
+function removeHighlight(className) {
+  stars.forEach(star => star.classList.remove(className));
+}
