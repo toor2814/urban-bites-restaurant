@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservations — The Coop Restaurant</title>
+    <meta name="description"
+        content="Book a table at The Coop in Nashville, TN. Reserve your spot online. Open daily from 11am." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">🐓 The <span>Coop</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="reservations.html" class="active">Reservations</a></li>
+                <li><a href="about.html#contact">Contact</a></li>
+            </ul>
+            <a href="reservations.html" class="btn btn-primary btn-sm">Book a Table</a>
+            <button class="nav-hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" style="min-height:50vh;align-items:center;padding-bottom:0;">
+        <div class="page-hero-bg"
+            style="background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(255,214,0,0.08) 0%, transparent 70%), linear-gradient(180deg, #1A0D00 0%, #0E0E0E 100%);">
+        </div>
+        <div class="page-hero-content"
+            style="text-align:center;width:100%;max-width:680px;margin:0 auto;padding:80px 24px;">
+            <span class="section-tag">Nashville's Finest Table</span>
+            <h1>Reserve Your Spot at<br><span class="text-yellow">The Coop</span></h1>
+            <div class="section-divider center"></div>
+            <p style="font-size:1.15rem;">Join us for a dining experience you won't forget. Tables fill fast — book
+                yours today.</p>
+        </div>
+    </section>
+
+    <!-- RESERVATION FORM -->
+    <section class="section-pad">
+        <div class="container">
+            <div class="reservation-container">
+                <div class="reservation-card">
+                    <div style="text-align:center;margin-bottom:40px;">
+                        <h2>Make a <span class="text-yellow">Reservation</span></h2>
+                        <div class="section-divider center"></div>
+                        <p>Fill in your details below and we'll confirm your booking within 2 hours.</p>
+                    </div>
+
+                    <form id="reservation-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="r-name">Full Name</label>
+                                <input class="form-input" id="r-name" type="text" placeholder="Your full name"
+                                    required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-email">Email Address</label>
+                                <input class="form-input" id="r-email" type="email" placeholder="you@example.com"
+                                    required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="r-phone">Phone Number</label>
+                                <input class="form-input" id="r-phone" type="tel" placeholder="(615) 000-0000"
+                                    required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-party">Party Size</label>
+                                <select class="form-select" id="r-party" required>
+                                    <option value="" disabled selected>Select party size</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7+">7+ Guests (Large Party)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="r-date">Preferred Date</label>
+                                <input class="form-input" id="r-date" type="date" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="r-time">Preferred Time</label>
+                                <select class="form-select" id="r-time" required>
+                                    <option value="" disabled selected>Select a time</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="r-notes">Special Requests</label>
+                            <textarea class="form-textarea" id="r-notes"
+                                placeholder="Allergies, special occasions, seating preferences, or anything else we should know..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg"
+                            style="width:100%;justify-content:center;background:linear-gradient(135deg, var(--orange), #CC5500);font-size:1.1rem;padding:20px;">
+                            🍗 Confirm My Reservation
+                        </button>
+                    </form>
+                </div>
+
+                <!-- INFO STRIP -->
+                <div class="info-cards-strip">
+                    <div class="info-strip-card">
+                        <div class="icon">📍</div>
+                        <h4>Location</h4>
+                        <p>42 Coophouse Lane<br>Nashville, TN 37201</p>
+                    </div>
+                    <div class="info-strip-card">
+                        <div class="icon">⏰</div>
+                        <h4>Hours</h4>
+                        <p>Mon–Thu 11am–10pm<br>Fri–Sun 11am–11pm</p>
+                    </div>
+                    <div class="info-strip-card">
+                        <div class="icon">📞</div>
+                        <h4>Call Us</h4>
+                        <p>(615) 555-0198<br>hello@thecoop.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT TO EXPECT -->
+    <section class="section-pad" style="background:var(--surface-low);">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">Simple & Easy</span>
+                <h2>What to <span class="text-yellow">Expect</span></h2>
+                <div class="section-divider center"></div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h4>Book Your Table</h4>
+                    <p>Fill in our simple reservation form above with your details and preferred time.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h4>We Confirm Within 2 Hours</h4>
+                    <p>Our team will send you a confirmation email with your reservation details.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h4>Arrive & Enjoy the Feast</h4>
+                    <p>Your table will be ready and waiting. Sit back, relax, and let us take care of the rest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section-pad">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">Guest Experiences</span>
+                <h2>What People <span class="text-yellow">Say</span></h2>
+                <div class="section-divider center"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Reserved online for our anniversary dinner. The table was perfectly set when we
+                        arrived, and the service was absolutely impeccable. 10/10 would return."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">AK</div>
+                        <div>
+                            <div class="reviewer-name">Amara & Kevin Liu</div>
+                            <div class="reviewer-date">March 2026</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Booked for a group of 6 and the whole process was seamless. Our table was ready on
+                        time, the food arrived fast, and everything was incredible."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">BP</div>
+                        <div>
+                            <div class="reviewer-name">Brandon Pierce</div>
+                            <div class="reviewer-date">February 2026</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"I put in a special request for gluten-free options and the chef personally came
+                        out to discuss the menu with us. That kind of care is rare these days."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">NC</div>
+                        <div>
+                            <div class="reviewer-name">Natalie Chen</div>
+                            <div class="reviewer-date">January 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="font-size:1.4rem;">🐓 The <span>Coop</span></a>
+                    <p>Born from fire, built on flavor. Nashville's home for premium flame-grilled chicken since 2018.
+                    </p>
+                    <div class="social-links">
+                        <div class="social-link">📘</div>
+                        <div class="social-link">📸</div>
+                        <div class="social-link">🐦</div>
+                        <div class="social-link">🎵</div>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h5>Navigate</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="reservations.html">Reservations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Hours</h5>
+                    <ul class="footer-links" style="gap:6px;">
+                        <li><span style="color:var(--text-muted);font-size:.85rem;">Mon–Thu</span></li>
+                        <li><span style="color:var(--yellow);font-size:.85rem;">11am – 10pm</span></li>
+                        <li><span style="color:var(--text-muted);font-size:.85rem;">Fri–Sat</span></li>
+                        <li><span style="color:var(--yellow);font-size:.85rem;">11am – 11pm</span></li>
+                        <li><span style="color:var(--text-muted);font-size:.85rem;">Sunday</span></li>
+                        <li><span style="color:var(--yellow);font-size:.85rem;">12pm – 9pm</span></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Contact</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">42 Coophouse Lane</a></li>
+                        <li><a href="#">Nashville, TN 37201</a></li>
+                        <li><a href="tel:+16155550198">(615) 555-0198</a></li>
+                        <li><a href="mailto:hello@thecoop.com">hello@thecoop.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 The Coop Restaurant. All rights reserved.</span>
+                <span>Made with 🔥 in Nashville</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
