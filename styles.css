@@ -1189,6 +1189,16 @@ p { font-size: 1rem; color: var(--text-warm); }
   margin-bottom: 20px;
 }
 
+/* ── RATING WIDGET ── */
+.rating-widget-wrapper { margin-top: 60px; display: flex; justify-content: center; }
+.rating-widget { background: var(--surface-highest); border: 1px solid rgba(255, 214, 0, 0.2); border-radius: var(--radius-lg); padding: 30px 40px; text-align: center; box-shadow: var(--shadow-card); }
+.rating-widget h3 { margin-bottom: 8px; color: var(--text-primary); }
+.rating-widget p { font-size: 0.9rem; margin-bottom: 20px; color: var(--text-warm); }
+.rating-stars { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
+.rating-stars .star { font-size: 2.2rem; color: var(--surface); text-shadow: 0 0 2px var(--outline); cursor: pointer; transition: color 0.2s, transform 0.2s; }
+.rating-stars .star:hover, .rating-stars .star.hovered, .rating-stars .star.active { color: var(--yellow); text-shadow: 0 0 10px rgba(255, 214, 0, 0.5); transform: scale(1.1); }
+.rating-feedback { min-height: 24px; font-size: 0.95rem; font-weight: 700; color: var(--orange); transition: opacity 0.3s; }
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
   .hero-content { grid-template-columns: 1fr; text-align: center; }

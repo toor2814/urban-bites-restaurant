@@ -138,7 +138,7 @@ function saveCart() {
 
 function updateCartUI() {
   if (!cartSidebar) return; // Cart completely absent from this page
-  
+
   cartItemsContainer.innerHTML = '';
   let totalItems = 0;
   let totalPrice = 0;
@@ -172,7 +172,7 @@ function updateCartUI() {
 
   cartBadge.textContent = totalItems;
   cartTotalPrice.textContent = '$' + totalPrice.toFixed(2);
-  
+
   // Attach events to dynamic buttons
   document.querySelectorAll('.minus-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -220,20 +220,20 @@ addToCartBtns.forEach(btn => {
     e.preventDefault();
     const name = btn.getAttribute('data-name');
     const price = parseFloat(btn.getAttribute('data-price'));
-    
+
     // Special handling for feast box
     const realPrice = isNaN(price) ? 49.99 : price;
-    
+
     const existingItem = cart.find(i => i.name === name);
     if (existingItem) {
       existingItem.qty += 1;
     } else {
       cart.push({ name, price: realPrice, qty: 1 });
     }
-    
+
     saveCart();
     updateCartUI();
-    
+
     // Auto-open cart on add to cart, if not already open
     if (cartSidebar && !cartSidebar.classList.contains('open')) {
       toggleCart();
@@ -244,17 +244,17 @@ addToCartBtns.forEach(btn => {
 if (checkoutBtn) {
   checkoutBtn.addEventListener('click', () => {
     if (cart.length === 0) return;
-    
+
     let message = "Hi The Coop, I'd like to place an order:\n\n";
     let total = 0;
-    
+
     cart.forEach(item => {
       message += `${item.qty}x ${item.name} ($${(item.price * item.qty).toFixed(2)})\n`;
       total += (item.price * item.qty);
     });
-    
+
     message += `\nTotal Amount: $${total.toFixed(2)}\n\nThank you!`;
-    
+
     const whatsappUrl = `https://wa.me/923264477064?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   });
@@ -262,3 +262,59 @@ if (checkoutBtn) {
 
 // Init cart UI on load
 document.addEventListener('DOMContentLoaded', updateCartUI);
+
+// ── INTERACTIVE RATING WIDGET ──
+const stars = document.querySelectorAll('.rating-stars .star');
+const feedback = document.getElementById('rating-feedback');
+let currentRating = 0;
+
+if (stars.length > 0) {
+  stars.forEach(star => {
+    // Hover effects
+    star.addEventListener('mouseover', function() {
+      if (currentRating === 0) {
+        const value = this.getAttribute('data-value');
+        highlightStars(value, 'hovered');
+      }
+    });
+
+    star.addEventListener('mouseout', function() {
+      if (currentRating === 0) {
+        removeHighlight('hovered');
+      }
+    });
+
+    // Click to rate
+    star.addEventListener('click', function() {
+      currentRating = this.getAttribute('data-value');
+      removeHighlight('hovered');
+      highlightStars(currentRating, 'active');
+
+      const messages = [
+        "We're sorry to hear that. We'll do better!",
+        "Thanks for the feedback! We'll improve.",
+        "Not bad, but we aim for perfection!",
+        "Glad you liked it! See you again soon.",
+        "Awesome! Thank you for the glowing review!"
+      ];
+
+      feedback.style.opacity = 0;
+      setTimeout(() => {
+        feedback.textContent = messages[currentRating - 1];
+        feedback.style.opacity = 1;
+      }, 200);
+    });
+  });
+}
+
+function highlightStars(value, className) {
+  stars.forEach(star => {
+    if (star.getAttribute('data-value') <= value) {
+      star.classList.add(className);
+    }
+  });
+}
+
+function removeHighlight(className) {
+  stars.forEach(star => star.classList.remove(className));
+}
