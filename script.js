@@ -146,7 +146,7 @@ function updateCartUI() {
   if (cart.length === 0) {
     cartItemsContainer.innerHTML = '<div class="empty-cart-msg">Your cart is empty.</div>';
     cartBadge.textContent = '0';
-    cartTotalPrice.textContent = '$0.00';
+    cartTotalPrice.textContent = 'RS 0';
     return;
   }
 
@@ -159,7 +159,7 @@ function updateCartUI() {
     cartItemEl.innerHTML = `
       <div class="cart-item-info">
         <h4>${item.name}</h4>
-        <p>$${(item.price * item.qty).toFixed(2)}</p>
+        <p>RS ${(item.price * item.qty).toLocaleString()}</p>
       </div>
       <div class="cart-qty-controls">
         <button class="qty-btn minus-btn" data-index="${index}">−</button>
@@ -171,7 +171,7 @@ function updateCartUI() {
   });
 
   cartBadge.textContent = totalItems;
-  cartTotalPrice.textContent = '$' + totalPrice.toFixed(2);
+  cartTotalPrice.textContent = 'RS ' + totalPrice.toLocaleString();
 
   // Attach events to dynamic buttons
   document.querySelectorAll('.minus-btn').forEach(btn => {
@@ -222,7 +222,7 @@ addToCartBtns.forEach(btn => {
     const price = parseFloat(btn.getAttribute('data-price'));
 
     // Special handling for feast box
-    const realPrice = isNaN(price) ? 49.99 : price;
+    const realPrice = isNaN(price) ? 13997 : price;
 
     const existingItem = cart.find(i => i.name === name);
     if (existingItem) {
@@ -249,13 +249,13 @@ if (checkoutBtn) {
     let total = 0;
 
     cart.forEach(item => {
-      message += `${item.qty}x ${item.name} ($${(item.price * item.qty).toFixed(2)})\n`;
+      message += `${item.qty}x ${item.name} (RS ${(item.price * item.qty).toLocaleString()})\n`;
       total += (item.price * item.qty);
     });
 
-    message += `\nTotal Amount: $${total.toFixed(2)}\n\nThank you!`;
+    message += `\nTotal Amount: RS ${total.toLocaleString()}\n\nThank you!`;
 
-    const whatsappUrl = `https://wa.me/923264477064?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/923001234567?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   });
 }
