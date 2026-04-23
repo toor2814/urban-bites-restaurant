@@ -1,4 +1,4 @@
-// ── THE COOP — Main JavaScript ──
+// ── URBAN BITES — Main JavaScript ──
 
 // Navbar scroll effect
 const navbar = document.querySelector('.navbar');
@@ -120,7 +120,7 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 
 // ── WHATSAPP CART LOGIC ──
 
-let cart = JSON.parse(localStorage.getItem('coopCart')) || [];
+let cart = JSON.parse(localStorage.getItem('ubCart')) || [];
 
 const cartBadge = document.getElementById('cart-badge');
 const cartOverlay = document.getElementById('cart-overlay');
@@ -133,7 +133,7 @@ const checkoutBtn = document.getElementById('checkout-btn');
 const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
 
 function saveCart() {
-  localStorage.setItem('coopCart', JSON.stringify(cart));
+  localStorage.setItem('ubCart', JSON.stringify(cart));
 }
 
 function updateCartUI() {
@@ -245,7 +245,7 @@ if (checkoutBtn) {
   checkoutBtn.addEventListener('click', () => {
     if (cart.length === 0) return;
 
-    let message = "Hi The Coop, I'd like to place an order:\n\n";
+    let message = "Hi Urban Bites, I'd like to place an order:\n\n";
     let total = 0;
 
     cart.forEach(item => {
@@ -255,7 +255,7 @@ if (checkoutBtn) {
 
     message += `\nTotal Amount: RS ${total.toLocaleString()}\n\nThank you!`;
 
-    const whatsappUrl = `https://wa.me/923001234567?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/923000000000?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   });
 }
